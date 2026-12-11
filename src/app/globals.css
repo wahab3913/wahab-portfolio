@@ -174,3 +174,200 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ── Extra motion (round 4) ─────────────────────────── */
+
+/* Content swaps in when a tab changes */
+@keyframes tab-in {
+  from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.tab-in {
+  animation: tab-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Hero card: a slowly turning gradient border */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes turn {
+  to { --angle: 360deg; }
+}
+.glow-border {
+  position: relative;
+  isolation: isolate;
+}
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--angle), #4f6bff, #a855f7, #ec4899, #f59e0b, #10b981, #4f6bff);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: turn 6s linear infinite;
+  opacity: 0.85;
+}
+
+/* Words of the greeting rise one after another */
+@keyframes word-up {
+  from { opacity: 0; transform: translateY(0.6em) rotate(2deg); }
+  to { opacity: 1; transform: none; }
+}
+.word {
+  display: inline-block;
+  animation: word-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 150ms);
+}
+
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+.wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave 2.4s ease-in-out 1s 2;
+}
+
+/* Stat tiles pop in one by one */
+@keyframes pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+.pop {
+  animation: pop 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 300ms);
+}
+
+/* Chips inside a revealed section pop in with a stagger */
+.reveal .chip {
+  opacity: 0;
+  transform: translateY(6px) scale(0.96);
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1.15), border-color 0.2s, color 0.2s, background-color 0.2s;
+  transition-delay: calc(var(--i, 0) * 25ms);
+}
+.reveal.in .chip {
+  opacity: 1;
+  transform: none;
+}
+.reveal.in .chip:hover {
+  transform: translateY(-2px);
+  transition-delay: 0ms;
+}
+
+/* Cursor spotlight on cards (mouse only) */
+.spot {
+  position: relative;
+  isolation: isolate;
+}
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--link) 14%, transparent), transparent 60%);
+}
+@media (hover: hover) {
+  .spot:hover::after { opacity: 1; }
+}
+
+/* Project icon spins up a little on hover */
+.fav {
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.2), box-shadow 0.4s ease;
+}
+.group\/card:hover .fav {
+  transform: rotate(-10deg) scale(1.12);
+  box-shadow: 0 6px 18px -4px color-mix(in srgb, var(--link) 55%, transparent);
+}
+
+/* Stack tags rise in a ripple on hover */
+.tagrow > * {
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.25, 1.2), border-color 0.3s, color 0.3s;
+  transition-delay: calc(var(--i, 0) * 30ms);
+}
+.group\/card:hover .tagrow > * {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--link) 45%, var(--border));
+  color: var(--text);
+}
+
+/* Shine sweep across buttons */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.shine:hover::after {
+  transform: translateX(120%) skewX(-20deg);
+}
+.press {
+  transition: transform 0.15s ease;
+}
+.press:active {
+  transform: scale(0.96);
+}
+
+/* Career line draws itself */
+.timeline-line {
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.in .timeline-line {
+  transform: scaleY(1);
+}
+
+/* Side panel slides in from the right on wide screens */
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: none; }
+}
+@media (min-width: 1024px) {
+  .panel-in {
+    animation: slide-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+  }
+}
+
+/* Gentle float for the avatar */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Faint dotted grid that fades out toward the bottom */
+.dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--muted) 30%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, #000 30%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal .chip { opacity: 1; transform: none; }
+  .timeline-line { transform: none; }
+  .glow-border::before { animation: none; }
+}
