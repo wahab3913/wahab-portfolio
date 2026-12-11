@@ -175,14 +175,14 @@ export default function SearchPage() {
             <ThemeToggle />
             <a
               href={`mailto:${profile.email}`}
-              className="shine press hidden items-center gap-2 rounded-full bg-[var(--link)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 hover:shadow-[0_6px_20px_-6px_var(--link)] md:inline-flex"
+              className="shine press hidden items-center gap-2 rounded-full bg-[var(--link)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 dark:text-[#0d0f14] hover:shadow-[0_6px_20px_-6px_var(--link)] md:inline-flex"
             >
               <MailIcon className="h-4 w-4" /> Contact
             </a>
           </div>
         </div>
 
-        <nav className="relative mx-auto flex max-w-[1240px] gap-1 overflow-x-auto px-4 sm:px-6 lg:pl-[13rem]">
+        <nav className="no-scrollbar relative mx-auto flex max-w-[1240px] gap-1 overflow-x-auto px-4 sm:px-6 lg:pl-[13rem]">
           <span
             aria-hidden
             className="absolute bottom-0 h-[3px] rounded-t-full bg-[var(--link)] transition-all duration-300 ease-out"
